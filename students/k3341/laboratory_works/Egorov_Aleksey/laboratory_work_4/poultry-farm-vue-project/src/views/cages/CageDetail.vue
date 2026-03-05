@@ -52,7 +52,7 @@ import { getCageDetail } from '@/api/cages'
 const route = useRoute()
 const cage = ref(null)
 
-// ✅ Просто используем current_hens напрямую
+// Используем current_hens напрямую
 const currentHens = computed(() => {
   return cage.value?.current_hens || []
 })

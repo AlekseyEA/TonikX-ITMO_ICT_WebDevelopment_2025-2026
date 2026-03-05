@@ -23,13 +23,6 @@ urlpatterns = [
     path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
 
     path('', include(router.urls)),
-    
-    path('reports/eggs-by-characteristics/', EggsByCharacteristicsView.as_view(), name='eggs-by-characteristics'),
-    path('reports/top-workshop/<str:breed_name>/', TopWorkshopByBreedView.as_view(), name='top-workshop-by-breed'),
-    path('reports/employee-average-eggs/', EmployeeAvgEggsView.as_view(), name='employee-average-eggs'),
-    path('reports/breed-distribution/', BreedDistributionView.as_view(), name='breed-distribution'),
-    path('reports/breed-efficiency-difference/', BreedEfficiencyDiffView.as_view(), name='breed-efficiency-difference'),
-    path('reports/monthly/', MonthlyReportView.as_view(), name='monthly-report'),
 
     path('hens/<int:id>/detail/', HenDetailView.as_view(), name='hen-detail'),
     path('cages/<int:id>/detail/', CageDetailView.as_view(), name='cage-detail'),

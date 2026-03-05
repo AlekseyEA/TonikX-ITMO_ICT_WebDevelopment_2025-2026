@@ -28,9 +28,9 @@
           variant="solo-filled"
         />
         <v-card-actions class="mt-4">
-          <v-btn 
-            type="submit" 
-            color="primary" 
+          <v-btn
+            type="submit"
+            color="primary"
             :disabled="!isFormValid || loading"
             :loading="loading"
           >
@@ -106,8 +106,8 @@ const submit = async () => {
 
     // Выселить из предыдущей клетки (если есть)
     if (currentAssignments.length > 0) {
-      await updateHenCage(currentAssignments[0].id, { 
-        date_end: yesterdayStr 
+      await updateHenCage(currentAssignments[0].id, {
+        date_end: yesterdayStr
       })
     }
 
@@ -118,7 +118,7 @@ const submit = async () => {
       date_start: today
     })
 
-    // ✅ Успех: сброс формы + сообщение
+    // Сброс формы + сообщение
     alert('Курица успешно поселена!')
     form.value = { hen: null, cage: null }
 
