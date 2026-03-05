@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+    <link rel="shortcut icon" href="../../img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <title>Лабораторная работа №4 - Отчеты по лабораторным работам. Егоров Алексей, K3341</title>
+    <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
+    <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
+    <link href="../../css/base.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/highlight.css">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="../../js/jquery-3.2.1.min.js"></script>
+    <script src="../../js/bootstrap-3.3.7.min.js"></script>
+    <script src="../../js/highlight.pack.js"></script>
+    
+    <base target="_top">
+    <script>
+      var base_url = '../..';
+      var is_top_frame = false;
+        
+        var pageToc = [
+          {title: "\u041b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430 \u21164. \u0420\u0435\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f \u043a\u043b\u0438\u0435\u043d\u0442\u0441\u043a\u043e\u0439 \u0447\u0430\u0441\u0442\u0438 \u043d\u0430 Vue.js", url: "#_top", children: [
+              {title: "\u0422\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0441\u0442\u0435\u043a", url: "#_1" },
+              {title: "\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u0430", url: "#_2" },
+              {title: "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f", url: "#_3" },
+              {title: "\u0420\u043e\u043b\u0435\u0432\u0430\u044f \u043c\u043e\u0434\u0435\u043b\u044c", url: "#_7" },
+              {title: "\u041e\u0441\u043d\u043e\u0432\u043d\u044b\u0435 \u0440\u0430\u0437\u0434\u0435\u043b\u044b \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f", url: "#_8" },
+              {title: "\u0420\u0430\u0431\u043e\u0442\u0430 \u0441 API", url: "#api" },
+              {title: "\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441", url: "#_10" },
+              {title: "\u041e\u0441\u043d\u043e\u0432\u043d\u044b\u0435 \u0432\u044b\u0432\u043e\u0434\u044b", url: "#_12" },
+          ]},
+        ];
+
+    </script>
+    <script src="../../js/base.js"></script> 
+</head>
+
+<body>
+<script>
+if (is_top_frame) { $('body').addClass('wm-top-page'); }
+</script>
+
+
+
+<div class="container-fluid wm-page-content">
+  <a name="_top"></a>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav">
+      <a href="../../lr3/lr3/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../../lr3/lr3/" class="btn btn-xs btn-link">
+        Лабораторная работа
+      </a>
+    </div>
+    
+  </div>
+
+    
+
+    <h1 id="no4-vuejs">Лабораторная работа №4. Реализация клиентской части на Vue.js</h1>
+<p><strong>Цель</strong>: овладеть практическими навыками и умениями реализации клиентской части web-сервисов средствами Vue.js.</p>
+<p>В данном отчёте представлено описание клиентского приложения для взаимодействия с API птицефабрики.</p>
+<hr />
+<h2 id="_1">Технологический стек</h2>
+<ul>
+<li><strong>Vue 3</strong> — основной фреймворк</li>
+<li><strong>Vuetify 3</strong> — библиотека компонентов Material Design</li>
+<li><strong>Pinia</strong> — управление состоянием</li>
+<li><strong>Vue Router</strong> — маршрутизация</li>
+<li><strong>Axios</strong> — HTTP-клиент</li>
+<li><strong>Vite</strong> — сборщик проекта</li>
+</ul>
+<hr />
+<h2 id="_2">Структура проекта</h2>
+<p>src/
+├── api/ # API-клиенты
+│ ├── config.js # Настройка axios
+│ ├── auth.js # Аутентификация
+│ ├── breeds.js # Породы
+│ ├── diets.js # Диеты
+│ ├── cages.js # Клетки
+│ ├── hens.js # Куры
+│ ├── eggs.js # Яйценоскость
+│ ├── employees.js # Сотрудники
+│ └── employments.js # Трудоустройство
+├── store/
+│ └── auth.js # Хранилище аутентификации
+├── router/
+│ └── index.js # Маршрутизация
+├── views/ # Компоненты страниц
+│ ├── auth/ # Login, Register, Profile
+│ ├── dashboard/ # DashboardView
+│ ├── breeds/ # BreedList, BreedForm
+│ ├── diets/ # DietList, DietForm
+│ ├── cages/ # CageList, CageForm, CageDetail
+│ ├── hens/ # HenList, HenForm, HenDetail
+│ └── employees/ # EmployeeList, EmployeeForm, EmploymentList
+├── plugins/
+│ └── vuetify.js # Настройка Vuetify
+└── App.vue # Корневой компонент</p>
+<hr />
+<h2 id="_3">Аутентификация</h2>
+<h3 id="_4">Хранение токена</h3>
+<p>Токен сохраняется в <code>localStorage</code> и автоматически добавляется к каждому запросу через интерцептор axios.</p>
+<h3 id="_5">Маршруты аутентификации</h3>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Компонент</th>
+<th>Доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/login</code></td>
+<td>LoginView</td>
+<td>Только для неавторизованных</td>
+</tr>
+<tr>
+<td><code>/register</code></td>
+<td>RegisterView</td>
+<td>Только для неавторизованных</td>
+</tr>
+<tr>
+<td><code>/profile</code></td>
+<td>ProfileView</td>
+<td>Только для авторизованных</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pinia-store-authjs">Pinia store (auth.js)</h3>
+<p>Хранит состояние пользователя, токен и методы:
+- <code>login()</code> — отправка учетных данных, сохранение токена
+- <code>register()</code> — создание пользователя и автоматический вход
+- <code>fetchProfile()</code> — загрузка данных текущего пользователя
+- <code>logout()</code> — очистка store и localStorage</p>
+<h3 id="_6">Защита маршрутов</h3>
+<p>В <code>router.beforeEach</code> реализована проверка:
+- Перенаправление неавторизованных пользователей на <code>/login</code>
+- Перенаправление авторизованных с форм входа на главную
+- Проверка роли пользователя для доступа к определенным маршрутам</p>
+<hr />
+<h2 id="_7">Ролевая модель</h2>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Доступные разделы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>director</strong></td>
+<td>Все разделы (включая управление персоналом)</td>
+</tr>
+<tr>
+<td><strong>employee</strong></td>
+<td>Производственные разделы (породы, диеты, клетки, куры)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">Основные разделы приложения</h2>
+<h3 id="1-dashboard">1. Панель управления (Dashboard)</h3>
+<p>Главная страница после входа. Содержит карточки-навигацию по разделам, сгруппированные по функционалу. Отображение разделов зависит от роли пользователя.</p>
+<h3 id="2">2. Управление породами</h3>
+<ul>
+<li><strong>Список пород</strong> — таблица с названием, яйценоскостью и весом</li>
+<li><strong>Создание/редактирование</strong> — форма с полями name, efficiency, mean_weight</li>
+<li><strong>Удаление</strong> — с подтверждением и обработкой ошибок (нельзя удалить породу с привязанными курами)</li>
+</ul>
+<h3 id="3">3. Управление диетами</h3>
+<ul>
+<li><strong>Список диет</strong> — таблица с номером и описанием</li>
+<li><strong>Создание/редактирование</strong> — форма с полями number, structure</li>
+<li><strong>Удаление</strong> — с подтверждением</li>
+</ul>
+<h3 id="4">4. Назначение диет породам</h3>
+<ul>
+<li><strong>Список назначений</strong> — таблица с породой, диетой и сезоном</li>
+<li><strong>Фильтрация</strong> по породе через выпадающий список</li>
+<li><strong>Создание</strong> — выбор породы, диеты и сезона</li>
+<li><strong>Удаление</strong> назначения</li>
+</ul>
+<h3 id="5">5. Управление клетками</h3>
+<ul>
+<li><strong>Список клеток</strong> — отображение координат (цех, ряд, номер)</li>
+<li><strong>Создание</strong> — форма с тремя числами</li>
+<li><strong>Детальная информация</strong> — просмотр всех кур, находящихся в клетке в данный момент</li>
+<li><strong>Удаление</strong> — только пустых клеток (с проверкой на сервере)</li>
+</ul>
+<h3 id="6">6. Управление курами</h3>
+<ul>
+<li><strong>Список кур</strong> — таблица с ID, породой и весом</li>
+<li><strong>Создание</strong> — выбор породы, указание веса и даты рождения</li>
+<li><strong>Детальная информация</strong> — порода, вес, возраст, текущее размещение, яйценоскость за последние 30 дней</li>
+</ul>
+<h3 id="7">7. Управление сотрудниками (только для директора)</h3>
+<ul>
+<li><strong>Список сотрудников</strong> — ФИО и паспортные данные</li>
+<li><strong>Создание/редактирование</strong> — форма с валидацией паспортных данных (4 и 6 цифр)</li>
+</ul>
+<h3 id="8">8. Трудоустройство (только для директора)</h3>
+<ul>
+<li><strong>Список трудоустройств</strong> — группировка по сотрудникам, отображение всех договоров</li>
+<li><strong>Создание</strong> — выбор сотрудника, должность, номер договора, зарплата, дата начала</li>
+<li><strong>Возможность увольнения</strong> — указание даты окончания, причины и номера приказа</li>
+</ul>
+<h3 id="9">9. Закрепление клеток</h3>
+<ul>
+<li><strong>Заселение курицы</strong> — выбор курицы и клетки, автоматическое выселение из предыдущей клетки</li>
+<li><strong>Закрепление клетки за сотрудником</strong> — выбор работающего сотрудника и клетки</li>
+<li><strong>Список текущих закреплений</strong> — отображение активных закреплений с возможностью открепления</li>
+</ul>
+<hr />
+<h2 id="api">Работа с API</h2>
+<h3 id="axios">Конфигурация axios</h3>
+<p>Базовый URL настраивается в <code>api/config.js</code>. Интерцептор добавляет заголовок <code>Authorization: Token &lt;token&gt;</code> к каждому запросу.</p>
+<h3 id="api-">Структура API-клиентов</h3>
+<p>Для каждого ресурса создан отдельный файл с методами:
+- <code>get()</code> — получение списка
+- <code>get(id)</code> — получение одного элемента
+- <code>post()</code> — создание
+- <code>patch(id)</code> — обновление
+- <code>delete(id)</code> — удаление</p>
+<h3 id="_9">Обработка ошибок</h3>
+<p>Во всех компонентах используется единый подход:
+- <code>try/catch</code> с проверкой <code>err.response?.data</code>
+- Отображение понятного сообщения пользователю через <code>alert()</code>
+- Валидация на стороне клиента перед отправкой запроса</p>
+<hr />
+<h2 id="_10">Интерфейс</h2>
+<h3 id="vuetify">Используемые компоненты Vuetify</h3>
+<ul>
+<li><code>v-container</code>, <code>v-row</code>, <code>v-col</code> — сетка</li>
+<li><code>v-card</code> — карточки для форм и списков</li>
+<li><code>v-table</code> — таблицы для отображения данных</li>
+<li><code>v-btn</code> — кнопки действий</li>
+<li><code>v-form</code> — формы с валидацией</li>
+<li><code>v-text-field</code>, <code>v-select</code>, <code>v-textarea</code> — поля ввода</li>
+<li><code>v-alert</code> — сообщения об ошибках</li>
+<li><code>v-chip</code> — отображение статусов</li>
+<li><code>v-progress-circular</code> — индикатор загрузки</li>
+</ul>
+<h3 id="_11">Навигация</h3>
+<p>Верхняя панель (<code>v-app-bar</code>) содержит:
+- Логотип/название с переходом на главную
+- Меню пользователя с пунктами "Мой профиль" и "Выйти"</p>
+<hr />
+<h2 id="_12">Основные выводы</h2>
+<ol>
+<li><strong>Разделение ответственности</strong>: API-клиенты, хранилище состояния и компоненты изолированы</li>
+<li><strong>Ролевая модель</strong>: реализована через guards и мета-поля маршрутов</li>
+<li><strong>Единый подход к обработке ошибок</strong>: во всех компонентах используется схожий паттерн</li>
+<li><strong>Валидация форм</strong>: на стороне клиента перед отправкой на сервер</li>
+<li><strong>Адаптивный интерфейс</strong>: благодаря Vuetify приложение корректно отображается на разных устройствах</li>
+</ol>
+
+  <br>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav">
+      <a href="../../lr3/lr3/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../../lr3/lr3/" class="btn btn-xs btn-link">
+        Лабораторная работа
+      </a>
+    </div>
+    
+  </div>
+
+    <br>
+</div>
+
+<footer class="container-fluid wm-page-content">
+  <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>
+</footer>
+
+</body>
+</html>
