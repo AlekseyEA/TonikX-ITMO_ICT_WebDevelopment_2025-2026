@@ -17,38 +17,6 @@
 
 ---
 
-## Структура проекта
-
-src/
-├── api/ # API-клиенты
-│ ├── config.js # Настройка axios
-│ ├── auth.js # Аутентификация
-│ ├── breeds.js # Породы
-│ ├── diets.js # Диеты
-│ ├── cages.js # Клетки
-│ ├── hens.js # Куры
-│ ├── eggs.js # Яйценоскость
-│ ├── employees.js # Сотрудники
-│ └── employments.js # Трудоустройство
-├── store/
-│ └── auth.js # Хранилище аутентификации
-├── router/
-│ └── index.js # Маршрутизация
-├── views/ # Компоненты страниц
-│ ├── auth/ # Login, Register, Profile
-│ ├── dashboard/ # DashboardView
-│ ├── breeds/ # BreedList, BreedForm
-│ ├── diets/ # DietList, DietForm
-│ ├── cages/ # CageList, CageForm, CageDetail
-│ ├── hens/ # HenList, HenForm, HenDetail
-│ └── employees/ # EmployeeList, EmployeeForm, EmploymentList
-├── plugins/
-│ └── vuetify.js # Настройка Vuetify
-└── App.vue # Корневой компонент
-
-
----
-
 ## Аутентификация
 
 ### Хранение токена
